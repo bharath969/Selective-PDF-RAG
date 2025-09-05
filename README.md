@@ -27,10 +27,13 @@ This ensures queries are only run against the most relevant documents, improving
 ![All PDFs](./All_pdfs.jpg)
 
 ### 📑 Asking from a Single PDF
-<div style="display: flex; gap: 10px;">
-  <img src="./Individual%20pdf.jpg" alt="Single PDF" width="49%">
-  <img src="./Individual%20pdf%2002.jpg" alt="Single PDF 02" width="49%">
-</div>
+<table>
+  <tr>
+    <td><img src="./Individual_pdf.jpg" alt="Single PDF" width="100%"></td>
+    <td><img src="./Individual_pdf_02.jpg" alt="Single PDF 02" width="100%"></td>
+  </tr>
+</table>
+
 
 ---
 
