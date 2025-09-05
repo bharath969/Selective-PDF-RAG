@@ -1,0 +1,8 @@
+# Virtual environment
+rag_env/
+
+# Environment variables
+.env
+
+# Gradio auto files
+.gradio/

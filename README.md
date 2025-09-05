@@ -1,100 +1,84 @@
-# RAG with Sources & Citations
+# 📚 PDF AnswerBot
 
-This project demonstrates how to build a **Retrieval-Augmented Generation (RAG)** pipeline that not only answers queries but also provides **source citations**. It works with **JSON** and **PDF** files as data sources, exploring different retrievers and their impact on retrieval quality and answer generation.
-
----
-
-## Overview
-
-Traditional RAG workflows often return answers without clear context. This project enhances RAG by:
-
-- Using multiple retriever strategies: **Contextual Compression**, **Multi-Query**, and **Similarity/Ranking**
-- Attaching **sources/citations** to responses for transparency
-- Experimenting with how retrievers affect the relevance and completeness of answers
+PDF AnswerBot lets you upload and query multiple PDF documents.\
+Ask questions and get **AI-powered answers** from either **all your
+PDFs** or only the ones you select.
 
 ---
 
-## Features
+## 🚀 Features
 
-- Multiple retriever implementations:
-  - Contextual Compression
-  - Multi-Query
-  - Similarity/Ranking
-- Source citation and attribution
-- Support for **JSON** and **PDF** data sources
-- **LCEL chains** for efficient pipeline construction
-- Interactive **Jupyter Notebook** for experimentation
+- Query across **multiple PDFs** or select individual documents.\
+- Get **detailed, well-formatted answers** from the content.\
+- Sources are displayed with **document name, page number, and preview
+  text**.\
+- Gradio app:Modern and **minimal UI with Gradio**.
 
 ---
 
-## Installation
+## 🖼️ Screenshots
 
-1. Create a virtual environment:
+### ✅ Asking from All PDFs
+
+![All PDFs](./All_pdfs.jpg)
+
+### 📑 Asking from a Single PDF
+
+![Single PDF](./Individual_pdf.jpg)
+![Single PDF](./Individual_pdf_02.jpg)
+
+---
+
+## ⚡ Installation
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-```
-
-2. Install dependencies:
-
-```bash
+git clone https://github.com/yourusername/pdf-answerbot.git
 pip install -r requirements.txt
 ```
 
-3. Configure `.env` file with your API keys (e.g., OpenAI key)
-
 ---
 
-## Usage
+## ▶️ Usage
 
-### Data Loading
-
-- Load JSON/JSONL data (example: `wikidata_rag_demo.jsonl`) using `JSONLoader`
-- Load PDF files using `unstructured` or `PyMuPDF`
-
-### Embeddings
-
-- Generate embeddings for text chunks
-- Store embeddings in **vector stores** for fast retrieval
-
-### Retrievers
-
-- **Contextual Compression Retrieval**  
-  Compresses documents before retrieval to keep only the most relevant context, reducing noise and speeding up RAG for long documents.
-
-- **Multi-Query Retrieval**  
-  Reformulates the user query into multiple queries and aggregates results to improve recall and retrieve different perspectives.
-
-- **Similarity or Ranking-Based Retrieval**  
-  Retrieves documents based on vector similarity or ranking scores, ideal for semantic search when exact keywords may not match the query.
-
-### LCEL Chains
-
-- **`src_rag_response_chain`**  
-  Formats retrieved documents and combines them with the user question, sends the context + question to GPT-4o-mini using a RAG prompt template, and parses the output into a clean answer string.
-
-- **`rag_chain_w_sources`**  
-  Connects the retriever (e.g., similarity-based) to `src_rag_response_chain` and generates answers with **sources/citations** in a single pipeline.
-
----
-
-## Running the Notebook
+Run the app with:
 
 ```bash
-jupyter notebook
+python app.py
 ```
 
-- Open the notebook to:
-  - Load JSON and PDF data
-  - Experiment with different retrievers
-  - Observe how citations are included in answers
+The app will launch at: **http://localhost:7860**
+
+If you want to share it publicly:
+
+```bash
+python app.py --share=True
+```
 
 ---
 
-## Notes
+## 🛠️ Tech Stack
 
-- Ensure all dependencies in `requirements.txt` are installed
-- `.env` file must contain API keys for GPT-4o access
-- PDF extraction works best with **text-based PDFs**; scanned PDFs may require OCR
+- [LangChain](https://www.langchain.com/)\
+- [OpenAI API](https://platform.openai.com/)\
+- [ChromaDB](https://www.trychroma.com/)\
+- [Gradio](https://www.gradio.app/)
+
+---
+
+## 📌 Example Workflow
+
+1.  Place your PDF files inside the **`./Data_Sources`** folder.\
+2.  Select **All** or specific PDFs in the UI.\
+3.  Ask your question in the text box.\
+4.  Get a detailed answer + sources with metadata and preview text.
+
+---
+
+## ✨ Future Improvements
+
+- Build a **FastAPI app** for deployment.\
+- Support for **other document types** (Word, Excel).\
+- Option to **summarize documents** automatically.\
+- Export answers to **PDF/Word**.
+
+---
